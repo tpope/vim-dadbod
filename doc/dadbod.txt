@@ -111,6 +111,19 @@ ClickHouse ~
 <
 Use the `secure` query parameter to enable TLS.
 
+                                                *dadbod-databricks*
+Databricks ~
+>
+    databricks://[<profile>]/[<catalog>[/<schema>]]?warehouse_id=<id>
+<
+Requires the Databricks CLI (`databricks`), jq, and a POSIX shell.  Queries
+run on the given SQL warehouse through the SQL Statement Execution API, using
+the named profile from `~/.databrickscfg` (or the CLI's default
+authentication if omitted).  Results are capped at 1000 rows; override with
+`&row_limit=<n>`, or use `&row_limit=0` to fetch every row (the API rejects
+results larger than 25 MiB).  Each query is limited to a single statement,
+and the server cancels it if it runs longer than 50 seconds.
+
                                                 *dadbod-duckdb*
 DuckDB ~
 >
